@@ -21,15 +21,15 @@ export function Stat({
   large?: boolean;
 }) {
   return (
-    <div className={cn("rounded-xl border border-border bg-surface p-4 shadow-card", className)}>
-      <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-fg-muted">
+    <div className={cn("rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-5", className)}>
+      <div className="flex items-center gap-1.5 text-[13px] font-medium text-fg-muted">
         {label}
         {info ? <InfoTip content={info} label={`How ${label} is calculated`} /> : null}
       </div>
       <div
         className={cn(
           "num mt-2 font-semibold tracking-tight",
-          large ? "text-3xl" : "text-xl",
+          large ? "text-3xl sm:text-[2rem]" : "text-xl sm:text-2xl",
           tone === "positive" && "text-positive",
           tone === "negative" && "text-negative",
           tone === "gold" && "text-gold",

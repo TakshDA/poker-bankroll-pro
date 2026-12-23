@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { Coins, Trophy } from "lucide-react";
 import { money, toneOf } from "@/lib/format";
 
 export function PageHeader({ title, description, actions }: { title: string; description?: React.ReactNode; actions?: React.ReactNode }) {
@@ -23,8 +24,8 @@ export function Money({ amount, currency, signed = false, className, colored = t
 
 export function EmptyState({ icon, title, description, action }: { icon?: React.ReactNode; title: string; description?: string; action?: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border px-6 py-12 text-center">
-      {icon ? <div className="rounded-full bg-surface-2 p-3 text-fg-muted [&_svg]:size-5">{icon}</div> : null}
+    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border-strong bg-surface/50 px-6 py-14 text-center">
+      {icon ? <div className="rounded-2xl bg-positive-soft p-3.5 text-positive [&_svg]:size-6">{icon}</div> : null}
       <div>
         <p className="font-medium">{title}</p>
         {description ? <p className="mt-1 max-w-sm text-sm text-fg-muted">{description}</p> : null}
@@ -39,7 +40,7 @@ export function Alert({ tone = "warning", title, children, className }: { tone?:
     <div
       role="status"
       className={cn(
-        "rounded-lg border px-4 py-3 text-sm",
+        "rounded-xl border px-4 py-3 text-sm",
         tone === "warning" && "border-warning/30 bg-warning-soft text-warning",
         tone === "negative" && "border-negative/30 bg-negative-soft text-negative",
         tone === "positive" && "border-positive/30 bg-positive-soft text-positive",
@@ -55,4 +56,21 @@ export function Alert({ tone = "warning", title, children, className }: { tone?:
 
 export function Skeleton({ className }: { className?: string }) {
   return <div className={cn("animate-pulse rounded-md bg-surface-3", className)} />;
+}
+
+/** Round badge showing whether a row is a cash game or a tournament, tinted by its result. */
+export function KindIcon({ kind, netMinor }: { kind: "cash" | "tournament"; netMinor: number | null }) {
+  const tone = toneOf(netMinor);
+  const Icon = kind === "tournament" ? Trophy : Coins;
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "flex size-9 shrink-0 items-center justify-center rounded-full [&_svg]:size-4",
+        tone === "positive" ? "bg-positive-soft text-positive" : tone === "negative" ? "bg-negative-soft text-negative" : "bg-surface-3 text-fg-muted",
+      )}
+    >
+      <Icon />
+    </span>
+  );
 }

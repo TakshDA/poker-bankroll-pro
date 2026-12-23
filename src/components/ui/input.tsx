@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export const inputClass =
-  "flex h-10 w-full rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm text-fg placeholder:text-fg-subtle transition-colors focus-visible:border-positive/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50 aria-[invalid=true]:border-negative/70";
+  "flex h-11 w-full rounded-xl border border-border bg-surface-2 px-3.5 py-2 text-base sm:h-10 sm:text-sm text-fg placeholder:text-fg-subtle transition-colors focus-visible:border-positive/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50 aria-[invalid=true]:border-negative/70";
 
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(inputClass, className)} {...props} />;
@@ -21,7 +21,7 @@ export function Select({ className, children, ...props }: React.SelectHTMLAttrib
 }
 
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={cn("text-xs font-medium uppercase tracking-wide text-fg-muted", className)} {...props} />;
+  return <label className={cn("text-[13px] font-medium text-fg-muted", className)} {...props} />;
 }
 
 /** Label + control + hint + error, wired for accessibility. */

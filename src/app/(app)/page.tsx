@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { AlertTriangle, CalendarClock, Plus, Wallet } from "lucide-react";
+import type * as React from "react";
+import { AlertTriangle, ArrowRight, CalendarClock, Plus, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Alert, EmptyState, Money, PageHeader } from "@/components/ui/misc";
+import { Alert, EmptyState, KindIcon, Money, PageHeader } from "@/components/ui/misc";
 import { BalanceChart, CumulativeChart, SignedBars } from "@/components/charts";
 import { RangePicker } from "@/components/range-picker";
 import { Stat } from "@/components/stat";
+import { InfoTip } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 import { computeDashboard } from "@/lib/finance/metrics";
 import { dateLabel, duration, hours, money, pct, SETTING_LABELS, toneOf } from "@/lib/format";
 import { getAlerts } from "@/lib/server/alerts";
@@ -48,33 +51,52 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
   const today = m.today;
   const upcoming = ws.planned.filter((p) => p.status === "planned" && p.plannedDate >= today).slice(0, 5);
   const recent = buildSessionRows(ws).slice(0, 8);
+  const warnings = alerts.filter((a) => a.severity !== "info");
   const rangeLabel =
     range.preset === "all" ? "All time" : range.from === range.to ? dateLabel(range.from!) : `${range.from ? dateLabel(range.from) : "Start"} – ${range.to ? dateLabel(range.to) : "Today"}`;
 
   return (
     <>
-      <PageHeader
-        title="Dashboard"
-        description={`${rangeLabel} · amounts in ${cur}`}
-        actions={<RangePicker current={range} />}
-      />
+      <div className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
+        <div>
+          <p className="text-sm text-fg-muted">{greeting(ws.settings.timezone)}</p>
+          <h1 className="mt-0.5 text-2xl font-semibold tracking-tight sm:text-[1.75rem]">{ws.settings.displayName ? `Hi, ${ws.settings.displayName}` : "Your poker at a glance"}</h1>
+          <p className="mt-1 text-sm text-fg-subtle">
+            {rangeLabel} · amounts in {cur}
+          </p>
+        </div>
+        <RangePicker current={range} />
+      </div>
 
-      {alerts.filter((a) => a.severity !== "info").length > 0 ? (
-        <div className="mb-5 space-y-2">
-          {alerts
-            .filter((a) => a.severity !== "info")
-            .slice(0, 3)
-            .map((a) => (
-              <Alert key={a.id} tone={a.severity === "critical" ? "negative" : "warning"} title={a.title}>
-                {a.message}{" "}
+      {warnings.length > 0 ? (
+        <Card className="mb-5 border-warning/25" role="status">
+          <div className="flex items-center gap-2.5 border-b border-border px-5 py-3.5">
+            <span className="flex size-7 items-center justify-center rounded-full bg-warning-soft text-warning">
+              <AlertTriangle className="size-4" />
+            </span>
+            <h2 className="flex-1 text-sm font-semibold">{warnings.length === 1 ? "One thing to keep an eye on" : `${warnings.length} things to keep an eye on`}</h2>
+            {warnings.length > 3 ? (
+              <Link href="/goals" className="text-[13px] font-medium text-fg-muted hover:text-fg">
+                See all
+              </Link>
+            ) : null}
+          </div>
+          <ul className="divide-y divide-border">
+            {warnings.slice(0, 3).map((a) => (
+              <li key={a.id} className="flex flex-col gap-1 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="min-w-0">
+                  <p className={a.severity === "critical" ? "text-sm font-medium text-negative" : "text-sm font-medium"}>{a.title}</p>
+                  <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-fg-muted sm:line-clamp-none">{a.message}</p>
+                </div>
                 {a.href ? (
-                  <Link href={a.href} className="underline">
-                    Review
+                  <Link href={a.href} className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-positive hover:underline">
+                    Review <ArrowRight className="size-3.5" />
                   </Link>
                 ) : null}
-              </Alert>
+              </li>
             ))}
-        </div>
+          </ul>
+        </Card>
       ) : null}
       {m.missingCurrencies.length ? (
         <Alert tone="info" className="mb-5" title="Some records are not included in totals">
@@ -83,35 +105,33 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
       ) : null}
 
       <section aria-label="Headline metrics" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat
-          large
-          className="col-span-2 lg:col-span-1"
-          label="Current bankroll"
-          value={fmt(m.currentBankroll.amountMinor)}
-          tone="gold"
-          sub={`${m.accounts.filter((a) => !a.account.archived).length} account(s)${m.currentBankroll.usedFallbackRate ? " · some rates estimated" : ""}`}
-          info="Opening balances + deposits − withdrawals + poker results + bonuses/rakeback − expenses ± adjustments, across all accounts (converted to your base currency). Transfers net to zero. Not affected by the date filter."
-        />
-        <Stat
-          large
-          className="col-span-2 lg:col-span-1"
-          label="Net poker profit"
-          value={fmt(m.netPokerProfitMinor, true)}
-          tone={toneOf(m.netPokerProfitMinor)}
-          sub="After expenses · excludes deposits & withdrawals"
-          info="Cash results + tournament results + standalone bonuses/rakeback − expenses, for the selected period."
-        />
+        <Card className="relative col-span-2 overflow-hidden p-5 sm:p-6 lg:col-span-4">
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_220px_at_0%_0%,var(--gold-soft),transparent_70%)]" />
+          <div className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
+            <HeroFigure
+              label="Current bankroll"
+              value={<span className="text-gold">{fmt(m.currentBankroll.amountMinor)}</span>}
+              sub={`Across ${m.accounts.filter((a) => !a.account.archived).length} account(s)${m.currentBankroll.usedFallbackRate ? " · some rates estimated" : ""}`}
+              info="Opening balances + deposits − withdrawals + poker results + bonuses/rakeback − expenses ± adjustments, across all accounts (converted to your base currency). Transfers net to zero. Not affected by the date filter."
+              big
+            />
+            <HeroFigure
+              label="Net poker profit"
+              value={<Money amount={m.netPokerProfitMinor} currency={cur} signed />}
+              sub="After expenses, not counting deposits"
+              info="Cash results + tournament results + standalone bonuses/rakeback − expenses, for the selected period."
+            />
+            <HeroFigure
+              label="Hourly rate"
+              value={m.hourlyMinor === null ? "—" : <Money amount={m.hourlyMinor} currency={cur} signed className="after:text-base after:font-medium after:text-fg-subtle after:content-['/h']" />}
+              sub={`${hours(m.totalMinutes)} over ${m.completedCount} sessions${m.cashHourlyMinor !== null ? ` · cash ${fmt(m.cashHourlyMinor, true)}/h` : ""}`}
+              info="(Cash + tournament results) ÷ hours played. Shown only when hours > 0."
+            />
+          </div>
+        </Card>
         <Stat label="Cash-game profit" value={fmt(m.cashProfitMinor, true)} tone={toneOf(m.cashProfitMinor)} sub={`${hours(m.cashMinutes)} played`} />
         <Stat label="Tournament profit" value={fmt(m.tournamentProfitMinor, true)} tone={toneOf(m.tournamentProfitMinor)} sub={`${m.tournaments.count} completed`} info="Payouts + bounties − total investment (buy-ins, fees, re-entries, rebuys, add-ons). Includes money committed to tournaments still in progress." />
         <Stat label="Expenses" value={fmt(m.expensesMinor)} sub={`Rake paid (info): ${fmt(m.rakePaidMinor)}`} info="Travel, food, coaching and other costs recorded in Expenses (net of refunds). Rake, tips and fees on sessions are inside session results and are not counted here again." />
-        <Stat label="Hours played" value={hours(m.totalMinutes)} sub={`${m.completedCount} completed sessions`} />
-        <Stat
-          label="Hourly rate"
-          value={m.hourlyMinor === null ? "—" : `${fmt(m.hourlyMinor, true)}/h`}
-          tone={toneOf(m.hourlyMinor)}
-          sub={m.cashHourlyMinor !== null ? `Cash only: ${fmt(m.cashHourlyMinor, true)}/h` : "No timed sessions"}
-          info="(Cash + tournament results) ÷ hours played. Shown only when hours > 0."
-        />
         <Stat label="Avg session" value={fmt(m.avgResultMinor, true)} tone={toneOf(m.avgResultMinor)} sub={`Bonuses & rakeback: ${fmt(m.pokerIncomeMinor + m.sessionBonusMinor)}`} info="Average result of completed cash sessions and completed tournaments." />
         <Stat label="Winning sessions" value={pct(m.winningPct)} sub={`${m.winningCount} of ${m.completedCount}`} info="Winning completed sessions ÷ completed sessions with a valid result × 100%." />
         <Stat label="Tournament ROI" value={pct(m.tournaments.roiPct, 1, true)} tone={toneOf(m.tournaments.roiPct)} sub={`Invested ${fmt(m.tournaments.investmentMinor)}`} info="Net tournament profit ÷ total tournament investment × 100%, completed tournaments only." />
@@ -222,11 +242,12 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
                 </Button>
               </div>
             ) : (
-              <ul className="divide-y divide-border">
+              <ul className="space-y-0.5">
                 {recent.map((r) => (
                   <li key={r.id}>
-                    <Link href={r.href} className="flex items-center justify-between gap-3 py-2.5 hover:opacity-80">
-                      <div className="min-w-0">
+                    <Link href={r.href} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-surface-2">
+                      <KindIcon kind={r.kind} netMinor={r.netMinor} />
+                      <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-medium">{r.title}</p>
                         <p className="truncate text-xs text-fg-muted">
                           {shortDate(r.date)} · {r.place ?? SETTING_LABELS[r.setting]} · {duration(r.minutes)}
@@ -308,5 +329,31 @@ function ResultLine({ label, r, cur }: { label: string; r: { id: string; kind: s
       </div>
       <Money amount={r.netMinor} currency={cur} signed className="shrink-0 font-semibold" />
     </Link>
+  );
+}
+
+function greeting(timeZone: string) {
+  let hour = new Date().getHours();
+  try {
+    hour = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone }).format(new Date()));
+  } catch {
+    /* unknown time zone: fall back to server time */
+  }
+  if (hour < 5) return "Late night grind";
+  if (hour < 12) return "Good morning";
+  if (hour < 18) return "Good afternoon";
+  return "Good evening";
+}
+
+function HeroFigure({ label, value, sub, info, big }: { label: string; value: React.ReactNode; sub: string; info: string; big?: boolean }) {
+  return (
+    <div className="min-w-0">
+      <p className="flex items-center gap-1.5 text-[13px] font-medium text-fg-muted">
+        {label}
+        <InfoTip content={info} label={`How ${label} is calculated`} />
+      </p>
+      <p className={cn("num mt-1.5 truncate font-semibold tracking-tight", big ? "text-[2.25rem] leading-tight sm:text-[2.6rem]" : "text-2xl sm:text-[1.75rem]")}>{value}</p>
+      <p className="mt-1 text-xs text-fg-subtle">{sub}</p>
+    </div>
   );
 }

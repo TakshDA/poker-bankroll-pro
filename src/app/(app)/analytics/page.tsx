@@ -199,7 +199,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/analyt
               .map(([k, val]) => (
                 <input key={k} type="hidden" name={k} value={val} />
               ))}
-            <label className="grid gap-1.5 text-xs font-medium uppercase tracking-wide text-fg-muted">
+            <label className="grid gap-1.5 text-[13px] font-medium text-fg-muted">
               Future results
               <Select name="horizon" defaultValue={String(horizon)}>
                 {HORIZONS.map((h) => (
@@ -209,11 +209,11 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/analyt
                 ))}
               </Select>
             </label>
-            <label className="grid gap-1.5 text-xs font-medium uppercase tracking-wide text-fg-muted">
+            <label className="grid gap-1.5 text-[13px] font-medium text-fg-muted">
               Starting bankroll ({base})
               <Input name="start" inputMode="decimal" defaultValue={params.start ?? (bankroll / 10 ** digits).toFixed(digits)} />
             </label>
-            <label className="grid gap-1.5 text-xs font-medium uppercase tracking-wide text-fg-muted">
+            <label className="grid gap-1.5 text-[13px] font-medium text-fg-muted">
               Ruin level ({base})
               <Input name="ruin" inputMode="decimal" defaultValue={params.ruin ?? "0"} aria-invalid={!!ruinError} />
             </label>

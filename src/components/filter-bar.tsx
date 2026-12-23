@@ -40,7 +40,7 @@ export function FilterBar({ fields, searchPlaceholder = "Search…", showDates =
   const active = [...params.keys()].some((k) => k !== "page" && k !== "new");
 
   return (
-    <div className="mb-4 flex flex-col gap-2 rounded-xl border border-border bg-surface p-3 lg:flex-row lg:flex-wrap lg:items-center" aria-busy={pending}>
+    <div className="mb-4 flex flex-col gap-2 rounded-2xl border border-border bg-surface p-3 shadow-card lg:flex-row lg:flex-wrap lg:items-center" aria-busy={pending}>
       <div className="relative lg:w-64">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-fg-subtle" />
         <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={searchPlaceholder} aria-label="Search" className="pl-9" type="search" />

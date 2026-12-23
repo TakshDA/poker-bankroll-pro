@@ -23,7 +23,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const canSignUp = await signupAllowed();
   const supabase = env().AUTH_PROVIDER === "supabase";
   return (
-    <AuthShell subtitle="Bankroll tracking for live and online poker">
+    <AuthShell subtitle="Welcome back. Every session, live or online, in one place.">
       {notice ? (
         <Alert tone={notice.tone} className="mb-4">
           {notice.text}

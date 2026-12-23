@@ -30,7 +30,7 @@ export function RangePicker({ current, defaultPreset = "all" }: { current: { pre
   };
   return (
     <div className="flex min-w-0 max-w-full flex-col gap-2 sm:items-end" aria-busy={pending}>
-      <div role="group" aria-label="Date range" className="flex max-w-full gap-1 overflow-x-auto rounded-lg border border-border bg-surface p-1">
+      <div role="group" aria-label="Date range" className="flex max-w-full gap-1 overflow-x-auto rounded-xl border border-border bg-surface p-1 shadow-card">
         {PRESETS.map((p) => (
           <button
             key={p.value}
@@ -38,8 +38,8 @@ export function RangePicker({ current, defaultPreset = "all" }: { current: { pre
             aria-pressed={current.preset === p.value}
             onClick={() => go({ range: p.value, ...(p.value !== "custom" ? { from: null, to: null } : {}) })}
             className={cn(
-              "whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs sm:px-3 font-medium transition-colors",
-              current.preset === p.value ? "bg-surface-3 text-fg" : "text-fg-muted hover:text-fg",
+              "whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors",
+              current.preset === p.value ? "bg-positive-soft text-positive" : "text-fg-muted hover:text-fg",
             )}
           >
             {p.label}

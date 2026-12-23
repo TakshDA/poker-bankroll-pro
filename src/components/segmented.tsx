@@ -19,14 +19,14 @@ export function Segmented({
 }) {
   return (
     <fieldset className={className}>
-      <legend className="mb-1.5 text-xs font-medium uppercase tracking-wide text-fg-muted">{label}</legend>
-      <div className="flex flex-wrap gap-1 rounded-lg border border-border bg-surface-2 p-1" role="radiogroup" aria-label={label}>
+      <legend className="mb-1.5 text-[13px] font-medium text-fg-muted">{label}</legend>
+      <div className={cn("gap-1 rounded-xl border border-border bg-surface-2 p-1", options.length === 4 ? "grid grid-cols-2 sm:flex" : "flex flex-wrap")} role="radiogroup" aria-label={label}>
         {options.map((o) => (
           <label
             key={o.value}
             className={cn(
-              "flex-1 cursor-pointer whitespace-nowrap rounded-md px-3 py-1.5 text-center text-xs font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ring)]",
-              value === o.value ? "bg-surface-3 text-fg shadow-sm" : "text-fg-muted hover:text-fg",
+              "flex-1 cursor-pointer whitespace-nowrap rounded-lg px-3 py-2 text-center text-[13px] font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ring)]",
+              value === o.value ? "bg-surface text-fg shadow-sm ring-1 ring-border-strong" : "text-fg-muted hover:text-fg",
             )}
           >
             <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="sr-only" />

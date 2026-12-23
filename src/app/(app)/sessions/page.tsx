@@ -3,7 +3,7 @@ import { ListOrdered, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { EmptyState, Money, PageHeader } from "@/components/ui/misc";
+import { EmptyState, KindIcon, Money, PageHeader } from "@/components/ui/misc";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { FilterBar, Pagination } from "@/components/filter-bar";
 import { ExportMenu } from "@/components/export-menu";
@@ -85,8 +85,9 @@ export default async function SessionsPage({ searchParams }: PageProps<"/session
           <ul className="space-y-2 md:hidden">
             {visible.map((r) => (
               <li key={r.id}>
-                <Link href={r.href} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3 active:bg-surface-2">
-                  <div className="min-w-0">
+                <Link href={r.href} className="flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-card active:bg-surface-2">
+                  <KindIcon kind={r.kind} netMinor={r.netMinor} />
+                  <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{r.title}</p>
                     <p className="truncate text-xs text-fg-muted">
                       {dateLabel(r.date, { month: "short", day: "numeric" })} · {r.place ?? SETTING_LABELS[r.setting]} · {duration(r.minutes)}
