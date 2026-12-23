@@ -13,7 +13,7 @@ import { isActive } from "./sidebar";
 
 export function MobileTopBar({ title }: { title?: string }) {
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-border bg-bg/90 px-4 backdrop-blur lg:hidden" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+    <header className="sticky top-0 z-20 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center gap-2 border-b border-border bg-bg/90 px-4 backdrop-blur lg:hidden" style={{ paddingTop: "env(safe-area-inset-top)" }}>
       <div className="flex size-7 items-center justify-center rounded-md border border-gold/30 bg-gold-soft text-gold">
         <Spade className="size-3.5" />
       </div>
