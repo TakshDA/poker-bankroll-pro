@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   title: { default: "Poker Bankroll Pro", template: "%s · Poker Bankroll Pro" },
   description: "Private bankroll management for live and online poker.",
   robots: { index: false, follow: false },
+  applicationName: "Bankroll",
+  // Installed from Safari's "Add to Home Screen": open full screen, no browser bars.
+  appleWebApp: { capable: true, title: "Bankroll", statusBarStyle: "black-translucent" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
