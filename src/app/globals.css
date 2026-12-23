@@ -5,78 +5,81 @@
  * Dark (default): charcoal/black surfaces, emerald gains, red losses, gold accents.
  */
 :root {
-  --bg: #07080a;
-  --surface: #0f1113;
-  --surface-2: #15181b;
-  --surface-3: #1c2024;
-  --border: #23272c;
-  --border-strong: #30363c;
-  --fg: #e9ebee;
-  --fg-muted: #9aa3ad;
-  --fg-subtle: #6b747e;
-  --positive: #22c58b;
-  --positive-strong: #10b981;
-  --positive-soft: rgba(16, 185, 129, 0.12);
-  --negative: #f2555a;
-  --negative-soft: rgba(242, 85, 90, 0.12);
-  --gold: #d6b25e;
-  --gold-soft: rgba(214, 178, 94, 0.12);
-  --info: #60a5fa;
-  --warning: #f5b84a;
-  --warning-soft: rgba(245, 184, 74, 0.12);
-  --ring: rgba(34, 197, 139, 0.55);
-  --chart-grid: #1f2328;
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --bg: #0b0e12;
+  --surface: #12161b;
+  --surface-2: #181d23;
+  --surface-3: #20262d;
+  --border: #242b33;
+  --border-strong: #333b45;
+  --fg: #eef1f4;
+  --fg-muted: #a6afba;
+  --fg-subtle: #76808b;
+  --positive: #2fcf96;
+  --positive-strong: #14b882;
+  --positive-soft: rgba(47, 207, 150, 0.12);
+  --negative: #f26b6f;
+  --negative-soft: rgba(242, 107, 111, 0.12);
+  --gold: #e0bd6a;
+  --gold-soft: rgba(224, 189, 106, 0.12);
+  --info: #6aa8f7;
+  --warning: #f2bb55;
+  --warning-soft: rgba(242, 187, 85, 0.1);
+  --ring: rgba(47, 207, 150, 0.5);
+  --chart-grid: #1e242b;
+  --glow: rgba(20, 184, 130, 0.09);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 10px 30px -16px rgba(0, 0, 0, 0.7);
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f4f5f6;
+  --bg: #f6f5f1;
   --surface: #ffffff;
-  --surface-2: #f7f8f9;
-  --surface-3: #eef0f2;
-  --border: #e2e5e9;
-  --border-strong: #cfd4da;
-  --fg: #111418;
-  --fg-muted: #525b66;
-  --fg-subtle: #7c8590;
-  --positive: #059669;
-  --positive-strong: #047857;
-  --positive-soft: rgba(5, 150, 105, 0.1);
-  --negative: #dc2626;
-  --negative-soft: rgba(220, 38, 38, 0.08);
-  --gold: #a07a1c;
-  --gold-soft: rgba(160, 122, 28, 0.1);
-  --warning: #b7791f;
-  --warning-soft: rgba(183, 121, 31, 0.1);
-  --chart-grid: #e7e9ec;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --surface-2: #faf9f6;
+  --surface-3: #f0eee9;
+  --border: #e7e4dd;
+  --border-strong: #d5d1c8;
+  --fg: #1b1e22;
+  --fg-muted: #565e68;
+  --fg-subtle: #848b94;
+  --positive: #078a5f;
+  --positive-strong: #067a54;
+  --positive-soft: rgba(7, 138, 95, 0.09);
+  --negative: #d33a3a;
+  --negative-soft: rgba(211, 58, 58, 0.07);
+  --gold: #9a7416;
+  --gold-soft: rgba(154, 116, 22, 0.09);
+  --warning: #a96c12;
+  --warning-soft: rgba(169, 108, 18, 0.08);
+  --chart-grid: #ebe8e2;
+  --glow: rgba(7, 138, 95, 0.06);
+  --shadow: 0 1px 2px rgba(40, 32, 20, 0.04), 0 6px 20px -12px rgba(40, 32, 20, 0.12);
   color-scheme: light;
 }
 
 /* "Match device": light palette when the OS prefers light. */
 @media (prefers-color-scheme: light) {
   [data-theme="system"] {
-    --bg: #f4f5f6;
+    --bg: #f6f5f1;
     --surface: #ffffff;
-    --surface-2: #f7f8f9;
-    --surface-3: #eef0f2;
-    --border: #e2e5e9;
-    --border-strong: #cfd4da;
-    --fg: #111418;
-    --fg-muted: #525b66;
-    --fg-subtle: #7c8590;
-    --positive: #059669;
-    --positive-strong: #047857;
-    --positive-soft: rgba(5, 150, 105, 0.1);
-    --negative: #dc2626;
-    --negative-soft: rgba(220, 38, 38, 0.08);
-    --gold: #a07a1c;
-    --gold-soft: rgba(160, 122, 28, 0.1);
-    --warning: #b7791f;
-    --warning-soft: rgba(183, 121, 31, 0.1);
-    --chart-grid: #e7e9ec;
-    --shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --surface-2: #faf9f6;
+    --surface-3: #f0eee9;
+    --border: #e7e4dd;
+    --border-strong: #d5d1c8;
+    --fg: #1b1e22;
+    --fg-muted: #565e68;
+    --fg-subtle: #848b94;
+    --positive: #078a5f;
+    --positive-strong: #067a54;
+    --positive-soft: rgba(7, 138, 95, 0.09);
+    --negative: #d33a3a;
+    --negative-soft: rgba(211, 58, 58, 0.07);
+    --gold: #9a7416;
+    --gold-soft: rgba(154, 116, 22, 0.09);
+    --warning: #a96c12;
+    --warning-soft: rgba(169, 108, 18, 0.08);
+    --chart-grid: #ebe8e2;
+    --glow: rgba(7, 138, 95, 0.06);
+    --shadow: 0 1px 2px rgba(40, 32, 20, 0.04), 0 6px 20px -12px rgba(40, 32, 20, 0.12);
     color-scheme: light;
   }
 }
@@ -111,7 +114,10 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(1200px 520px at 15% -10%, var(--glow), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--fg);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;

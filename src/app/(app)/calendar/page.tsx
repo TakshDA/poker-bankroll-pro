@@ -180,7 +180,7 @@ function MonthGrid({
   for (let d = start; d <= to || days.length % 7 !== 0; d = addDays(d, 1)) days.push(d);
   return (
     <Card className="overflow-hidden">
-      <div className="grid grid-cols-7 border-b border-border text-center text-[11px] font-medium uppercase tracking-wide text-fg-subtle">
+      <div className="grid grid-cols-7 border-b border-border text-center text-xs font-medium text-fg-subtle">
         {Array.from({ length: 7 }, (_, i) => (
           <div key={i} className="py-2">
             {DOW[(wso + i) % 7]}

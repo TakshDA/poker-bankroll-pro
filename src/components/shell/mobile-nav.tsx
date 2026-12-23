@@ -33,7 +33,7 @@ export function MobileNav({ email, signOut, alertCount, theme }: { email: string
   const tab = (t: (typeof tabs)[number]) => {
     const active = isActive(pathname, t.href);
     return (
-      <Link key={t.href} href={t.href} aria-current={active ? "page" : undefined} className={cn("flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px]", active ? "text-positive" : "text-fg-muted")}>
+      <Link key={t.href} href={t.href} aria-current={active ? "page" : undefined} className={cn("flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium", active ? "text-positive" : "text-fg-muted")}>
         <t.icon className="size-5" />
         {t.label}
       </Link>
@@ -48,7 +48,7 @@ export function MobileNav({ email, signOut, alertCount, theme }: { email: string
             <QuickLog compact />
           </div>
           {tabs2.map(tab)}
-          <button type="button" onClick={() => setOpen(true)} className="relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px] text-fg-muted" aria-label="More navigation">
+          <button type="button" onClick={() => setOpen(true)} className="relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-fg-muted" aria-label="More navigation">
             <Menu className="size-5" />
             More
             {alertCount > 0 ? <span className="absolute right-5 top-1.5 size-2 rounded-full bg-negative" /> : null}
@@ -64,8 +64,8 @@ export function MobileNav({ email, signOut, alertCount, theme }: { email: string
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "flex flex-col items-center gap-1.5 rounded-xl border border-border px-2 py-3 text-center text-xs",
-                    isActive(pathname, item.href) ? "bg-surface-3 text-fg" : "text-fg-muted",
+                    "flex flex-col items-center gap-1.5 rounded-2xl border border-border px-2 py-3.5 text-center text-xs",
+                    isActive(pathname, item.href) ? "border-positive/40 bg-positive-soft text-fg" : "text-fg-muted",
                   )}
                 >
                   <item.icon className="size-5" />
