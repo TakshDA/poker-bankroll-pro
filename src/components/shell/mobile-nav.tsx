@@ -33,8 +33,10 @@ export function MobileNav({ email, signOut, alertCount, theme }: { email: string
   const tab = (t: (typeof tabs)[number]) => {
     const active = isActive(pathname, t.href);
     return (
-      <Link key={t.href} href={t.href} aria-current={active ? "page" : undefined} className={cn("flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium", active ? "text-positive" : "text-fg-muted")}>
-        <t.icon className="size-5" />
+      <Link key={t.href} href={t.href} aria-current={active ? "page" : undefined} className={cn("flex flex-1 flex-col items-center gap-0.5 pb-2 pt-1.5 text-[11px] font-medium", active ? "text-positive" : "text-fg-muted")}>
+        <span className={cn("flex h-7 w-12 items-center justify-center rounded-full transition-colors", active && "bg-positive-soft")}>
+          <t.icon className="size-5" />
+        </span>
         {t.label}
       </Link>
     );
@@ -49,7 +51,9 @@ export function MobileNav({ email, signOut, alertCount, theme }: { email: string
           </div>
           {tabs2.map(tab)}
           <button type="button" onClick={() => setOpen(true)} className="relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-fg-muted" aria-label="More navigation">
-            <Menu className="size-5" />
+            <span className="flex h-7 w-12 items-center justify-center">
+              <Menu className="size-5" />
+            </span>
             More
             {alertCount > 0 ? <span className="absolute right-5 top-1.5 size-2 rounded-full bg-negative" /> : null}
           </button>

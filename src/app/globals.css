@@ -2,18 +2,18 @@
 
 /*
  * Poker Bankroll Pro design tokens.
- * Dark (default): charcoal/black surfaces, emerald gains, red losses, gold accents.
+ * Dark (default): poker-felt green surfaces, emerald gains, red losses, gold accents.
  */
 :root {
-  --bg: #0b0e12;
-  --surface: #12161b;
-  --surface-2: #181d23;
-  --surface-3: #20262d;
-  --border: #242b33;
-  --border-strong: #333b45;
-  --fg: #eef1f4;
-  --fg-muted: #a6afba;
-  --fg-subtle: #76808b;
+  --bg: #07120e;
+  --surface: #0d1a15;
+  --surface-2: #12231c;
+  --surface-3: #193026;
+  --border: #1b3128;
+  --border-strong: #294538;
+  --fg: #eff5f1;
+  --fg-muted: #a3b6ac;
+  --fg-subtle: #71877c;
   --positive: #2fcf96;
   --positive-strong: #14b882;
   --positive-soft: rgba(47, 207, 150, 0.12);
@@ -25,8 +25,9 @@
   --warning: #f2bb55;
   --warning-soft: rgba(242, 187, 85, 0.1);
   --ring: rgba(47, 207, 150, 0.5);
-  --chart-grid: #1e242b;
-  --glow: rgba(20, 184, 130, 0.09);
+  --chart-grid: #17291f;
+  --glow: rgba(20, 184, 130, 0.14);
+  --felt: radial-gradient(120% 140% at 50% 0%, #17503a 0%, #0f3527 45%, #0a2219 100%);
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 10px 30px -16px rgba(0, 0, 0, 0.7);
   color-scheme: dark;
 }
@@ -52,6 +53,7 @@
   --warning-soft: rgba(169, 108, 18, 0.08);
   --chart-grid: #ebe8e2;
   --glow: rgba(7, 138, 95, 0.06);
+  --felt: radial-gradient(120% 140% at 50% 0%, #1f7a56 0%, #155c41 50%, #0f4431 100%);
   --shadow: 0 1px 2px rgba(40, 32, 20, 0.04), 0 6px 20px -12px rgba(40, 32, 20, 0.12);
   color-scheme: light;
 }
@@ -79,6 +81,8 @@
     --warning-soft: rgba(169, 108, 18, 0.08);
     --chart-grid: #ebe8e2;
     --glow: rgba(7, 138, 95, 0.06);
+    --felt: radial-gradient(120% 140% at 50% 0%, #1f7a56 0%, #155c41 50%, #0f4431 100%);
+  --felt: radial-gradient(120% 140% at 50% 0%, #1f7a56 0%, #155c41 50%, #0f4431 100%);
     --shadow: 0 1px 2px rgba(40, 32, 20, 0.04), 0 6px 20px -12px rgba(40, 32, 20, 0.12);
     color-scheme: light;
   }

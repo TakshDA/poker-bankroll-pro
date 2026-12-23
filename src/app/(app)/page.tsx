@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type * as React from "react";
-import { AlertTriangle, ArrowRight, CalendarClock, Plus, Wallet } from "lucide-react";
+import { AlertTriangle, ArrowRight, CalendarClock, Coins, Plus, Receipt, Trophy, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -105,30 +105,48 @@ export default async function DashboardPage({ searchParams }: PageProps<"/">) {
       ) : null}
 
       <section aria-label="Headline metrics" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Card className="relative col-span-2 overflow-hidden p-5 sm:p-6 lg:col-span-4">
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_220px_at_0%_0%,var(--gold-soft),transparent_70%)]" />
+        <div className="relative col-span-2 overflow-hidden rounded-3xl border border-gold/25 p-5 text-white shadow-card sm:p-7 lg:col-span-4" style={{ background: "var(--felt)" }}>
+          <ChipStack />
           <div className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
             <HeroFigure
-              label="Current bankroll"
-              value={<span className="text-gold">{fmt(m.currentBankroll.amountMinor)}</span>}
+              label="Your bankroll"
+              value={<span className="text-[#f3d27c]">{fmt(m.currentBankroll.amountMinor)}</span>}
               sub={`Across ${m.accounts.filter((a) => !a.account.archived).length} account(s)${m.currentBankroll.usedFallbackRate ? " · some rates estimated" : ""}`}
               info="Opening balances + deposits − withdrawals + poker results + bonuses/rakeback − expenses ± adjustments, across all accounts (converted to your base currency). Transfers net to zero. Not affected by the date filter."
               big
             />
             <HeroFigure
               label="Net poker profit"
-              value={<Money amount={m.netPokerProfitMinor} currency={cur} signed />}
+              value={<HeroMoney amount={m.netPokerProfitMinor} text={fmt(m.netPokerProfitMinor, true)} />}
               sub="After expenses, not counting deposits"
               info="Cash results + tournament results + standalone bonuses/rakeback − expenses, for the selected period."
             />
             <HeroFigure
               label="Hourly rate"
-              value={m.hourlyMinor === null ? "—" : <Money amount={m.hourlyMinor} currency={cur} signed className="after:text-base after:font-medium after:text-fg-subtle after:content-['/h']" />}
+              value={m.hourlyMinor === null ? "—" : <HeroMoney amount={m.hourlyMinor} text={`${fmt(m.hourlyMinor, true)}/h`} />}
               sub={`${hours(m.totalMinutes)} over ${m.completedCount} sessions${m.cashHourlyMinor !== null ? ` · cash ${fmt(m.cashHourlyMinor, true)}/h` : ""}`}
               info="(Cash + tournament results) ÷ hours played. Shown only when hours > 0."
             />
           </div>
-        </Card>
+        </div>
+
+        <nav aria-label="Quick add" className="col-span-2 grid grid-cols-4 gap-2 sm:gap-3 lg:col-span-4">
+          {QUICK_ACTIONS.map((q) => (
+            <Link
+              key={q.href}
+              href={q.href}
+              className="group flex flex-col items-center gap-2 rounded-2xl border border-border bg-surface px-2 py-3.5 text-center shadow-card transition-colors hover:border-positive/40 hover:bg-surface-2 sm:flex-row sm:gap-3 sm:px-4 sm:text-left"
+            >
+              <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl [&_svg]:size-5", q.tint)}>
+                <q.icon />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold sm:text-sm">{q.label}</span>
+                <span className="hidden text-xs text-fg-subtle sm:block">{q.hint}</span>
+              </span>
+            </Link>
+          ))}
+        </nav>
         <Stat label="Cash-game profit" value={fmt(m.cashProfitMinor, true)} tone={toneOf(m.cashProfitMinor)} sub={`${hours(m.cashMinutes)} played`} />
         <Stat label="Tournament profit" value={fmt(m.tournamentProfitMinor, true)} tone={toneOf(m.tournamentProfitMinor)} sub={`${m.tournaments.count} completed`} info="Payouts + bounties − total investment (buy-ins, fees, re-entries, rebuys, add-ons). Includes money committed to tournaments still in progress." />
         <Stat label="Expenses" value={fmt(m.expensesMinor)} sub={`Rake paid (info): ${fmt(m.rakePaidMinor)}`} info="Travel, food, coaching and other costs recorded in Expenses (net of refunds). Rake, tips and fees on sessions are inside session results and are not counted here again." />
@@ -345,15 +363,45 @@ function greeting(timeZone: string) {
   return "Good evening";
 }
 
+const QUICK_ACTIONS = [
+  { href: "/sessions/new", label: "Cash game", hint: "Log a session", icon: Coins, tint: "bg-positive-soft text-positive" },
+  { href: "/tournaments/new", label: "Tournament", hint: "Log an MTT", icon: Trophy, tint: "bg-gold-soft text-gold" },
+  { href: "/expenses?new=1", label: "Expense", hint: "Travel, food…", icon: Receipt, tint: "bg-negative-soft text-negative" },
+  { href: "/bankroll?new=transaction", label: "Deposit", hint: "Add or withdraw", icon: Wallet, tint: "bg-[rgba(106,168,247,0.12)] text-info" },
+];
+
+function HeroMoney({ amount, text }: { amount: number | null; text: string }) {
+  const tone = toneOf(amount);
+  return <span className={cn("num", tone === "positive" ? "text-[#6ff0bd]" : tone === "negative" ? "text-[#ff9a9d]" : "text-white")}>{text}</span>;
+}
+
+/** Decorative poker chips in the corner of the bankroll card. */
+function ChipStack() {
+  return (
+    <svg aria-hidden viewBox="0 0 120 120" className="pointer-events-none absolute -right-6 -top-6 size-40 opacity-25 sm:size-52">
+      {[
+        { cx: 70, cy: 50, c: "#f3d27c" },
+        { cx: 45, cy: 75, c: "#ffffff" },
+        { cx: 88, cy: 85, c: "#ff8a8d" },
+      ].map((chip) => (
+        <g key={chip.cx}>
+          <circle cx={chip.cx} cy={chip.cy} r="24" fill="none" stroke={chip.c} strokeWidth="6" strokeDasharray="7 5.6" />
+          <circle cx={chip.cx} cy={chip.cy} r="15" fill="none" stroke={chip.c} strokeWidth="1.5" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 function HeroFigure({ label, value, sub, info, big }: { label: string; value: React.ReactNode; sub: string; info: string; big?: boolean }) {
   return (
     <div className="min-w-0">
-      <p className="flex items-center gap-1.5 text-[13px] font-medium text-fg-muted">
+      <p className="flex items-center gap-1.5 text-[13px] font-medium text-white/70 [&_button]:text-white/60">
         {label}
         <InfoTip content={info} label={`How ${label} is calculated`} />
       </p>
       <p className={cn("num mt-1.5 truncate font-semibold tracking-tight", big ? "text-[2.25rem] leading-tight sm:text-[2.6rem]" : "text-2xl sm:text-[1.75rem]")}>{value}</p>
-      <p className="mt-1 text-xs text-fg-subtle">{sub}</p>
+      <p className="mt-1 text-xs text-white/55">{sub}</p>
     </div>
   );
 }
